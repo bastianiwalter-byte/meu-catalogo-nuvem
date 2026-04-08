@@ -1,0 +1,375 @@
+/* Importando Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@700;900&display=swap");
+
+/* ===== RESET E VARIÁVEIS GLOBAIS ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-primaria: #363636;
+  --cor-secundaria: #654082;
+  --cor-fundo: #f8fafc;
+  --cor-fundo-card: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-leve: #64748b;
+  --cor-borda: #e2e8f0;
+  --cor-hover: #4f46e5;
+  --sombra-leve: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --sombra-media: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --sombra-forte: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --transicao: all 0.3s ease;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  /* Garante que o conteúdo ocupe toda a altura se necessário */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+}
+
+/* ===== VITRINE (PÁGINA PRINCIPAL CENTRALIZADA) ===== */
+#vitrine {
+  display: grid;
+  /* Centraliza os itens do grid horizontalmente */
+  justify-content: center;
+  /* Define o layout das colunas de forma responsiva */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 280px));
+  gap: 30px;
+  padding: 60px 20px;
+  width: 100%;
+  max-width: 1200px;
+  /* Centraliza o container do catálogo na página */
+  margin: 0 auto;
+}
+
+.card-produto {
+  background: var(--cor-fundo-card);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--sombra-media);
+  transition: var(--transicao);
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* EFEITO DE HOVER: Aumenta o tamanho levemente */
+.card-produto:hover {
+  transform: scale(1.05);
+  box-shadow: var(--sombra-forte);
+  border-color: var(--cor-secundaria);
+}
+
+.card-produto img {
+  border-radius: 10px;
+  margin-bottom: 15px;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-produto h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--cor-primaria);
+}
+
+/* ESTILO DO PREÇO COM MÁSCARA */
+.preco-destaque {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--cor-secundaria);
+  margin-bottom: 5px;
+}
+
+.categoria {
+  font-size: 0.8rem;
+  color: var(--cor-texto-leve);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== PAINEL ADMINISTRATIVO (CENTRALIZADO) ===== */
+.admin-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #654082 0%, #363636 100%);
+  padding: 20px;
+}
+
+.painel-container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--sombra-forte);
+  width: 100%;
+  max-width: 450px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.painel-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--cor-primaria);
+  font-size: 1.8rem;
+}
+
+.form-grupo {
+  margin-bottom: 20px;
+}
+
+.form-grupo label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--cor-texto);
+  font-size: 0.9rem;
+}
+
+.form-grupo input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  font-family: inherit;
+  transition: var(--transicao);
+}
+
+.form-grupo input:focus {
+  outline: none;
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 0 3px rgba(101, 64, 130, 0.1);
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--cor-secundaria);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transicao);
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #523369;
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-media);
+}
+
+#mensagem-aviso {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Importando Google Fonts (Inter e Montserrat) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@700;900&display=swap");
+
+/* ===== RESET E VARIÁVEIS GLOBAIS ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-primaria: #363636;
+  --cor-secundaria: #654082;
+  --cor-fundo: #f8fafc;
+  --cor-fundo-card: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-leve: #64748b;
+  --cor-borda: #e2e8f0;
+  --cor-hover: #4f46e5;
+  --sombra-leve: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --sombra-media: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --sombra-forte: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --transicao: all 0.3s ease;
+}
+
+/* ===== ESTILO DA TELA DE LOGIN ===== */
+
+.login-body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(
+    135deg,
+    var(--cor-secundaria) 0%,
+    var(--cor-primaria) 100%
+  );
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--cor-texto);
+}
+
+.login-container {
+  background: var(--cor-fundo-card);
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--sombra-forte);
+  animation: fadeIn 0.6s ease-out;
+  text-align: center;
+}
+
+.login-container h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.8rem;
+  color: var(--cor-primaria);
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+/* Inputs e Grupos */
+.login-container input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transicao);
+  outline: none;
+}
+
+.login-container input:focus {
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 0 4px rgba(101, 64, 130, 0.1);
+}
+
+/* Grupo de Senha com Botão Olho */
+.senha-grupo {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.senha-grupo input {
+  margin-bottom: 0;
+  padding-right: 50px; /* Espaço para o ícone do olho */
+}
+
+#btn-olho {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--cor-texto-leve);
+  padding: 5px;
+  transition: var(--transicao);
+  width: auto; /* Sobrescreve o width 100% global de botões se houver */
+  margin-top: 0;
+}
+
+#btn-olho:hover {
+  color: var(--cor-secundaria);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Botão Entrar */
+#btn-entrar {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--cor-secundaria);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transicao);
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(101, 64, 130, 0.3);
+}
+
+#btn-entrar:hover {
+  background-color: #523369;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(101, 64, 130, 0.4);
+}
+
+#btn-entrar:active {
+  transform: translateY(0);
+}
+
+/* Mensagem de Erro/Sucesso */
+#mensagem {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+#mensagem.erro {
+  color: #ef4444;
+}
+
+#mensagem.sucesso {
+  color: #10b981;
+}
+
+/* Animação de Entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 30px 20px;
+  }
+
+  .login-container h2 {
+    font-size: 1.5rem;
+  }
+}
