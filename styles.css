@@ -28,7 +28,6 @@ body {
   background-color: var(--cor-fundo);
   color: var(--cor-texto);
   line-height: 1.6;
-  /* Garante que o conteúdo ocupe toda a altura se necessário */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -41,19 +40,25 @@ h3 {
   font-weight: 700;
 }
 
+/* ===== CONTAINER PRINCIPAL (VITRINE + CARRINHO) ===== */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
 /* ===== VITRINE (PÁGINA PRINCIPAL CENTRALIZADA) ===== */
 #vitrine {
   display: grid;
-  /* Centraliza os itens do grid horizontalmente */
   justify-content: center;
-  /* Define o layout das colunas de forma responsiva */
   grid-template-columns: repeat(auto-fit, minmax(250px, 280px));
   gap: 30px;
-  padding: 60px 20px;
+  padding: 40px 0;
   width: 100%;
-  max-width: 1200px;
-  /* Centraliza o container do catálogo na página */
-  margin: 0 auto;
 }
 
 .card-produto {
@@ -104,6 +109,105 @@ h3 {
   color: var(--cor-texto-leve);
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+/* ===== DESAFIO 2: CARRINHO CENTRALIZADO ===== */
+#carrinho-container {
+  background: var(--cor-fundo-card);
+  border-radius: 15px;
+  border: 2px solid var(--cor-borda);
+  box-shadow: var(--sombra-forte);
+  padding: 30px;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 60px;
+}
+
+#carrinho-container h2 {
+  font-size: 1.5rem;
+  color: var(--cor-primaria);
+  margin-bottom: 25px;
+  text-align: center;
+  border-bottom: 3px solid var(--cor-secundaria);
+  padding-bottom: 15px;
+}
+
+#lista-carrinho {
+  list-style: none;
+  margin-bottom: 25px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#lista-carrinho li {
+  background: var(--cor-fundo);
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border-left: 4px solid var(--cor-secundaria);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+  transition: var(--transicao);
+}
+
+#lista-carrinho li:hover {
+  background: #f1f5f9;
+  box-shadow: var(--sombra-leve);
+  transform: translateX(5px);
+}
+
+#lista-carrinho li button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 5px 10px;
+  margin-left: 10px;
+  transition: var(--transicao);
+  color: #ef4444;
+}
+
+#lista-carrinho li button:hover {
+  transform: scale(1.3);
+  color: #dc2626;
+}
+
+/* SEÇÃO DE TOTAL E BOTÕES */
+.carrinho-footer {
+  border-top: 2px solid var(--cor-borda);
+  padding-top: 20px;
+  text-align: center;
+}
+
+#valor-total {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cor-secundaria);
+  display: block;
+  margin-bottom: 20px;
+}
+
+#carrinho-container button {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--cor-secundaria);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transicao);
+  margin-top: 10px;
+}
+
+#carrinho-container button:hover {
+  background-color: #523369;
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-media);
 }
 
 /* ===== PAINEL ADMINISTRATIVO (CENTRALIZADO) ===== */
@@ -197,31 +301,6 @@ button:hover {
   }
 }
 
-/* Importando Google Fonts (Inter e Montserrat) */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@700;900&display=swap");
-
-/* ===== RESET E VARIÁVEIS GLOBAIS ===== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --cor-primaria: #363636;
-  --cor-secundaria: #654082;
-  --cor-fundo: #f8fafc;
-  --cor-fundo-card: #ffffff;
-  --cor-texto: #1e293b;
-  --cor-texto-leve: #64748b;
-  --cor-borda: #e2e8f0;
-  --cor-hover: #4f46e5;
-  --sombra-leve: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --sombra-media: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --sombra-forte: 0 10px 25px rgba(0, 0, 0, 0.15);
-  --transicao: all 0.3s ease;
-}
-
 /* ===== ESTILO DA TELA DE LOGIN ===== */
 
 .login-body {
@@ -285,7 +364,7 @@ button:hover {
 
 .senha-grupo input {
   margin-bottom: 0;
-  padding-right: 50px; /* Espaço para o ícone do olho */
+  padding-right: 50px;
 }
 
 #btn-olho {
@@ -300,7 +379,7 @@ button:hover {
   color: var(--cor-texto-leve);
   padding: 5px;
   transition: var(--transicao);
-  width: auto; /* Sobrescreve o width 100% global de botões se houver */
+  width: auto;
   margin-top: 0;
 }
 
@@ -351,20 +430,43 @@ button:hover {
   color: #10b981;
 }
 
-/* Animação de Entrada */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+  #carrinho-container {
+    max-width: 100%;
+    padding: 20px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  #vitrine {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 230px));
+    gap: 20px;
+  }
+
+  .main-container {
+    padding: 20px 10px;
   }
 }
 
-/* Responsividade */
 @media (max-width: 480px) {
+  #vitrine {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 180px));
+    gap: 15px;
+  }
+
+  #carrinho-container {
+    margin-top: 40px;
+    padding: 15px;
+  }
+
+  #carrinho-container h2 {
+    font-size: 1.2rem;
+  }
+
+  #lista-carrinho li {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
   .login-container {
     padding: 30px 20px;
   }
